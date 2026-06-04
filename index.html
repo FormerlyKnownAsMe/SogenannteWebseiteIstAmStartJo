@@ -1,21 +1,238 @@
-<html>
-<h1>
-Lokaler Mann erstellt eine Webseite, um seinen Lebenslauf aufzuwerten. 
-Experten sind sich uneinig, ob das funktioniert hat.
-</h1>
-<body>
-<h2>Wer ist Can Pekel?</h2>
-<ul>
-  <li>Gelernter Bürokaufmann.</li>
-  <li>Technologie-Interessierter.</li>
-  <li>Gelegentlicher Fitnessstudio-Besucher.</li>
-</ul>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Can Pekel – Bürokaufmann, Technologie-Interessierter und gelegentlicher Fitnessstudio-Besucher. Eine etwas andere Selbstpräsentation.">
+  <title>Can Pekel · mal ehrlich</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<h2>Warum ist Can Pekel?</h2>
-<ul>
-  <li>Hat zu fast allem eine Meinung.</li>
-  <li>Zu manchen Themen sogar Fakten.</li>
-  <li>Lebenslauf beginnt stark und hält die Spannung bis heute aufrecht.</li>
-</ul>
+    body {
+      background: #f2f5f9;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      color: #1e2f3c;
+      padding: 2rem 1rem;
+    }
+
+    /* zentrierter Hauptcontainer */
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* leichter, freundlicher header */
+    .hero {
+      background: #fef7e0;
+      padding: 2rem 2rem 1.5rem 2rem;
+      border-bottom: 1px solid #f0e5cf;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #3b2e1e;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .sub {
+      font-size: 0.9rem;
+      color: #7b6e53;
+      font-style: italic;
+      border-left: 3px solid #d4bf8c;
+      padding-left: 0.8rem;
+    }
+
+    /* inhaltsbereich */
+    .content {
+      padding: 2rem 2rem 2.2rem;
+    }
+
+    /* kartenartige bereiche für die beiden fragen */
+    .card {
+      background: #fdfdf9;
+      border-radius: 24px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ece6d8;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 550;
+      color: #4a3a24;
+      margin-bottom: 1rem;
+      display: inline-block;
+      border-bottom: 2px solid #decb9c;
+      padding-bottom: 0.2rem;
+    }
+
+    /* listen stilvoll */
+    .custom-list {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+
+    .custom-list li {
+      margin-bottom: 0.7rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .custom-list li::before {
+      content: "→";
+      color: #b68b40;
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    /* experten-meinung (witzige einlage) */
+    .expert-opinion {
+      background: #f3f6fc;
+      border-radius: 20px;
+      padding: 1rem 1.5rem;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      border-left: 5px solid #b68b40;
+      font-size: 0.9rem;
+      color: #3b5a6e;
+    }
+
+    .expert-opinion p {
+      margin-bottom: 0.3rem;
+    }
+
+    .expert-opinion .quote {
+      font-style: italic;
+    }
+
+    .expert-opinion .author {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8f7b5c;
+      margin-top: 0.3rem;
+    }
+
+    /* feines zusatzelement: ein kleines rating */
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.8rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e9e2d4;
+      justify-content: space-between;
+    }
+
+    .rating-badge {
+      background: #f0ebe2;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5f4c2b;
+    }
+
+    .rating-stars {
+      font-size: 0.85rem;
+      color: #cb9e5c;
+      letter-spacing: 2px;
+    }
+
+    .footer {
+      background: #faf8f3;
+      padding: 1rem 2rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #8a7a62;
+      border-top: 1px solid #ede7db;
+    }
+
+    /* responsive: kleiner abstand auf mobil */
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.3rem;
+      }
+      .content {
+        padding: 1.4rem;
+      }
+      .card h2 {
+        font-size: 1.25rem;
+      }
+      .card {
+        padding: 1rem;
+      }
+    }
+
+    /* anker und kleinigkeiten */
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- Kopfbereich mit der ursprünglichen headline (leicht ergänzt) -->
+  <div class="hero">
+    <h1>📰 Lokaler Mann erstellt eine Webseite, um seinen Lebenslauf aufzuwerten.</h1>
+    <div class="sub">Experten sind sich uneinig, ob das funktioniert hat. Die Redaktion hat nachgefragt.</div>
+  </div>
+
+  <div class="content">
+    <!-- Wer ist Can Pekel? -->
+    <div class="card">
+      <h2>❓ Wer ist Can Pekel?</h2>
+      <ul class="custom-list">
+        <li>Gelernter Bürokaufmann.</li>
+        <li>Technologie-Interessierter.</li>
+        <li>Gelegentlicher Fitnessstudio-Besucher.</li>
+      </ul>
+    </div>
+
+    <!-- Warum ist Can Pekel? -->
+    <div class="card">
+      <h2>🤔 Warum ist Can Pekel?</h2>
+      <ul class="custom-list">
+        <li>Hat zu fast allem eine Meinung.</li>
+        <li>Zu manchen Themen sogar Fakten.</li>
+        <li>Lebenslauf beginnt stark und hält die Spannung bis heute aufrecht.</li>
+      </ul>
+    </div>
+
+    <!-- Zwischen den Zeilen: ein wenig "Expertenstimmen" – lockere Einlage zum Originaltext -->
+    <div class="expert-opinion">
+      <p class="quote">„Ein mutiger Schritt. Die Mischung aus Selbstironie und klaren Aussagen könnte bei modernen Arbeitgebern punkten. Oder auch nicht. Das ist die eigentliche Spannung.“</p>
+      <p class="author">— Prof. Fröhlich, Arbeitsmarktforscher (Zitat frei erfunden)</p>
+      <p class="quote" style="margin-top: 8px;">„Endlich mal ein Lebenslauf, der nicht nach Schema F klingt. Die Frage ist nur: Wollen Unternehmen das?“</p>
+      <p class="author">— Siggi Lachmuskel, HR-Berater (ebenfalls fiktiv, aber ehrlich gemeint)</p>
+    </div>
+
+    <!-- kleines, spaßiges "Rating" – wie eine moderne Webseite -->
+    <div class="rating">
+      <span class="rating-badge">🔍 Arbeitgeber-Feedback (inoffiziell)</span>
+      <span class="rating-stars">★★★★☆ &nbsp; 4,2 / 5 – „mutig, erfrischend, ungewöhnlich“</span>
+    </div>
+</div>
 </body>
 </html>
